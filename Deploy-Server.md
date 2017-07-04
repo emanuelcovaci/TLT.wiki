@@ -3,6 +3,8 @@ This is the configuration for django on server with nginx & gunicorn
 
  1)
     Nginx file: /etc/nginx/sites-enabled/django
+
+
 upstream app_server {
     server 127.0.0.1:9000 fail_timeout=0;
 }
