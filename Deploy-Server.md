@@ -41,7 +41,7 @@ server {
 }
 
 2) Gunicorn file: /etc/init/gunicorn.conf
-
+{
 description "Gunicorn daemon for Django project"
 
 start on (local-filesystems and net-device-up IFACE=eth0)
@@ -59,6 +59,6 @@ exec gunicorn \
     --bind=127.0.0.1:9000 \
     --config /etc/gunicorn.d/gunicorn.py \
     blog.wsgi:application
-
+}
 
 
