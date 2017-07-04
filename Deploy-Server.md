@@ -44,3 +44,27 @@ server {
 ```
 
 2) Gunicorn file: /etc/init/gunicorn.conf
+
+```python
+  GNU nano 2.2.6                              File: /etc/init/gunicorn.conf                                                                    
+
+description "Gunicorn daemon for Django project"
+
+start on (local-filesystems and net-device-up IFACE=eth0)
+stop on runlevel [!12345]
+
+# If the process quits unexpectadly trigger a respawn
+respawn
+
+setuid root
+setgid root
+chdir /home/django/TLT/blog
+
+exec gunicorn \
+    --name=blog \
+    --pythonpath=blog \
+    --bind=127.0.0.1:9000 \
+    --config /etc/gunicorn.d/gunicorn.py \
+    blog.wsgi:application
+
+```
