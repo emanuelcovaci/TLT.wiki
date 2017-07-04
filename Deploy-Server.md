@@ -41,24 +41,3 @@ server {
 }
 
 2) Gunicorn file: /etc/init/gunicorn.conf
-{
-description "Gunicorn daemon for Django project"
-
-start on (local-filesystems and net-device-up IFACE=eth0)
-stop on runlevel [!12345]
-
-
-
-setuid root
-setgid root
-chdir /home/django/TLT/blog
-
-exec gunicorn \
-    --name=blog \
-    --pythonpath=blog \
-    --bind=127.0.0.1:9000 \
-    --config /etc/gunicorn.d/gunicorn.py \
-    blog.wsgi:application
-}
-
-
